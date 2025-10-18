@@ -1,0 +1,567 @@
+/* Loader*/
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-logo {
+    width: 140px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.loader-line {
+    width: 200px;
+    height: 4px;
+    background: #e0e0e0;
+    overflow: hidden;
+    position: relative;
+    border-radius: 2px;
+}
+
+.loader-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    animation: loadLine 2s linear infinite;
+}
+
+@keyframes loadLine {
+    0% {
+        left: -100%;
+    }
+
+    50% {
+        left: 0;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+
+/* ===== YES/NO + AUTHORIZED BUTTONS ===== */
+.yesno {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin: 5px;
+}
+
+.yesno button,
+.btn-authorize {
+    border: 0.5px solid #999;
+    padding: 0px 6px;
+    border-radius: 5px;
+    background: #faf8f8;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.yesnoheading {
+    padding: 5px !important;
+}
+
+/* Active YES */
+.yesno button.active-yes,
+.btn-authorize.authorized {
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+/* Active NO */
+.yesno button.active-no {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    margin: 20px;
+}
+
+.form-container {
+    padding: 7px 20px 20px;
+    width: 1100px;
+    margin: auto;
+    border-radius: 10px;
+}
+
+h2 {
+    margin: 0;
+}
+
+.sub {
+    font-size: 14px;
+    color: #333;
+}
+
+.top-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.top-table td {
+    border: 0.2px solid #000;
+    padding: 2px 4px;
+    font-size: 13px;
+}
+
+.top-table input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+
+.damages {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -6px 0 0px 0;
+}
+
+.buttons span {
+    background: #d9e9ff;
+    border: 0.2px solid #a3bfff;
+    border-radius: 15px;
+    padding: 4px 4px;
+    font-size: 12px;
+}
+
+.work-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.extra-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.work-table td {
+    border: 0.5px solid #6b6b6b;
+    padding: 0px;
+    height: 25px;
+}
+
+.extra-table td {
+    border: 0.2px solid #000000;
+    padding: 0px;
+    height: 25px;
+}
+
+.small-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+    text-align: center;
+}
+
+.small-table td {
+    border: 0.5px solid #6b6b6b;
+    font-size: 12px;
+    padding: 1px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.footer input {
+    border: 0.5px solid #6b6b6b;
+    height: 20px;
+    width: 200px;
+}
+
+.note {
+    font-size: 8px;
+    margin-top: 0px;
+    text-align: justify;
+    line-height: 9px;
+}
+
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid #ccc;
+    margin-top: 15px;
+    padding-top: 10px;
+}
+
+.bottom input {
+    border: 0.5px solid #6b6b6b;
+    height: 25px;
+    width: 200px;
+}
+
+.car-container {
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+
+.car-diagram {
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+}
+
+.damages-label {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* Fix for layout alignment */
+.left-section {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.work-section {
+    flex: 1;
+}
+
+.extra-section {
+    margin-top: 6px;
+}
+
+.car-section {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.car-diagram {
+    flex: 1;
+    min-height: 200px;
+}
+
+.backImg {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+    margin-top: -10px;
+}
+
+
+.letside td {
+    padding: 0px;
+}
+
+.top-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: -6px !important;
+}
+
+.top-table td {
+    border: 0.5px solid #6b6b6b;
+    padding: 4px 6px;
+    font-size: 13px;
+    vertical-align: middle;
+
+}
+
+.top-table .field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.top-table label {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+
+.margin-left {
+    margin-left: 2px;
+}
+
+.top-table input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 13px;
+}
+
+
+
+.sig-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 10px;
+}
+
+.inner-box {
+    border: 0.5px solid #6b6b6b;
+    width: 90px;
+    height: 30px;
+    background-color: #f9f9f9;
+}
+
+.icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #f9f9f9;
+    padding: 5px 10px;
+    border-radius: 6px;
+    width: 300px;
+    height: 45px;
+    object-fit: contain;
+
+}
+
+
+
+.form-container {
+    padding-left: 18px;
+}
+
+
+.work-table,
+.extra-table {
+    padding-left: 6px;
+}
+
+
+.work-table td,
+.extra-table td {
+    padding-left: 6px !important;
+}
+
+
+.letside td {
+    padding-left: 6px !important;
+}
+
+
+
+.icon-box img {
+    width: 59px;
+    height: 46px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.icon-box img:hover {
+    transform: scale(1.15);
+}
+
+/* Search icon hover */
+#searchBox {
+    width: 33px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#searchBox:hover {
+    transform: scale(1.15);
+}
+
+.bottom input {
+    padding: 20px;
+    border: 0.5px solid rgb(163, 163, 163);
+    border-radius: 4px;
+    margin-right: 10px !important;
+    padding: 15px;
+
+}
+
+.inner-css {
+    border: none;
+    outline: none;
+    width: 100%;
+}
+
+.inner-css-extra {
+    border: none;
+    outline: none;
+    width: 100%;
+}
+
+.date-box {
+    border: 0.5px solid rgb(138, 138, 138);
+    outline: none;
+    width: 43%;
+}
+
+.marker {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: red;
+    border-radius: 50%;
+    display: none;
+    transform: translate(-50%, -50%);
+}
+
+#carSection span {
+    background: #d9e9ff;
+    border: 0.5px solid #a3bfff;
+    border-radius: 15px;
+    padding: 4px 5px;
+    font-size: 12px;
+    cursor: grab;
+    user-select: none;
+    margin: -1px;
+    display: inline-block;
+    position: relative;
+}
+
+#carSection span:hover {
+    background: #a3bfff;
+    color: white;
+}
+
+/* important for drag placement */
+
+.car-diagram {
+    position: relative;
+}
+
+.NoTd {
+    width: 10%;
+}
+
+
+.col-md-5 {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+
+
+.signature-box {
+    width: 237px;
+    height: 101px;
+    padding: 5px;
+    border: 1px solid #aaa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: #f9f9f9;
+    overflow: hidden;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+
+
+.signature-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 12px;
+    display: block;
+}
+
+.camera-btn {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    color: blue;
+    font-size: 20px;
+    padding: 5px;
+    transition: 0.2s;
+}
+
+.camera-btn:hover {
+    background: #eee;
+}
+
+
+
+.per .col-md-5 {
+    width: 40%;
+}
+
+.carImgBottomText {
+    font-size: 11px;
+    border: 0.5px solid #6b6b6b;
+    width: 100%;
+    padding: 0px 0px 0px 3px;
+
+}
+
+.vinNo {
+    color: rgb(0, 0, 0);
+    font-size: 13px;
+    margin-top: 3px;
+    margin-bottom: 2px;
+}
+
+.fields {
+  display: flex;
+  align-items: center;     
+  gap: 5px;            
+    border: 0.2px solid #000;   
+  /* padding: 4px 6px;       */
+}
+
+.fields label {
+  white-space: nowrap;    
+  flex-shrink: 0;          
+}
+
+.fields input {
+  flex: 1;                
+  border: none;
+  outline: none;
+}
+
+
+.topfullTd{
+    width: 100% !important;
+}
